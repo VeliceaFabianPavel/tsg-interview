@@ -1,0 +1,28 @@
+name: dispatch_server
+description: >-
+  The Dispatch account server: accounts with Argon2id passwords, passkeys
+  (WebAuthn), rotating sessions, and the host of the web build.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  crypto: ^3.0.8
+  pointycastle: ^4.0.0
+  shelf: ^1.4.3
+  shelf_router: ^1.1.5
+  shelf_static: ^1.2.1
+  sqlite3: ^3.9.2
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.33.0
+
+# Link the SQLite shipped with the operating system (libsqlite3) instead of
+# downloading a prebuilt binary at build time. The Docker image installs it.
+hooks:
+  user_defines:
+    sqlite3:
+      source: system
