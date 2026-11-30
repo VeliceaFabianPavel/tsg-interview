@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  Passkeys: lets the app use the credentials of the web domain named in
+	  DISPATCH_PASSKEY_DOMAIN (ios/Flutter/Passkeys.xcconfig). The domain must
+	  serve /.well-known/apple-app-site-association listing this app; the
+	  Dispatch server does when DISPATCH_APPLE_APP_ID is set.
+	-->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>webcredentials:$(DISPATCH_PASSKEY_DOMAIN)</string>
+	</array>
+</dict>
+</plist>

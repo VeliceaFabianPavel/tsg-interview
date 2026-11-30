@@ -1,0 +1,3 @@
+// The domain whose passkeys the iOS app may use: the server's
+// DISPATCH_RP_ID. Change it to your own domain before building for a device.
+DISPATCH_PASSKEY_DOMAIN = dispatch.example.com
