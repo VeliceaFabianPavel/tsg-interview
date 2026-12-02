@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Replaced by the value of `flutter build web --base-href` (default "/"). -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dispatch reads the Hacker News front page and books time in your calendar to read the stories you save.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+  <!-- No referrer leaves this page, whatever the server sends. -->
+  <meta name="referrer" content="no-referrer">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dispatch">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <title>Dispatch</title>
+
+  <style>
+    /* Shown until Flutter paints its first frame. */
+    html, body { margin: 0; height: 100%; background: #F6F4EF; }
+    @media (prefers-color-scheme: dark) { html, body { background: #141311; } }
+    .boot {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      font: 600 15px/1.4 system-ui, sans-serif; color: #6B675F;
+    }
+    .boot::before { content: ""; width: 4px; height: 22px; background: #B23A0A; margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <div class="boot" aria-hidden="true">Dispatch</div>
+  <noscript>Dispatch is a Flutter application and needs JavaScript.</noscript>
+
+  <!--
+    WebAuthn bridge of the `passkeys` package, served from this origin
+    instead of the package's suggested GitHub URL (no third-party script,
+    allowed by `script-src 'self'`). The integrity hash pins the exact file;
+    tool/vendor_passkeys_bundle.sh refreshes both after an upgrade.
+  -->
+  <script src="vendor/passkeys/bundle.js"
+          integrity="sha384-VDpasifh86lcEbip24gO5F6ApJGIPRnngulYe0zsQX61T5odKQxC9/XokdmVj3ae"></script>
+  <script src="boot.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
