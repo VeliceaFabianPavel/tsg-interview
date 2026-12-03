@@ -61,7 +61,7 @@ export class App {
   }
 
   heading(name: string | RegExp) {
-    return this.page.getByRole('heading', { name });
+    return this.page.getByRole('heading', { name, exact: typeof name === 'string' });
   }
 
   /**
@@ -110,14 +110,40 @@ export class App {
     await expect(this.heading('Sign in')).toBeVisible();
   }
 
+  /**
+   * Scrolls the list until the tile of [title] exists. Flutter builds list
+   * items (and their accessibility nodes) only near the viewport, so a tile
+   * further down is not in the page until the list is scrolled to it.
+   */
+  async findStory(title: string) {
+    const tile = this.page.getByRole('group', { name: title });
+    const viewport = this.page.viewportSize()!;
+    if ((await tile.count()) === 0) await this.scrollToTop();
+    await this.page.mouse.move(viewport.width / 2, viewport.height / 2);
+    for (let i = 0; i < 30 && (await tile.count()) === 0; i++) {
+      await this.page.mouse.wheel(0, viewport.height / 2);
+      await this.page.waitForTimeout(120);
+    }
+    await tile.scrollIntoViewIfNeeded();
+    return tile;
+  }
+
+  /** Back to the top of the current list. */
+  async scrollToTop() {
+    const viewport = this.page.viewportSize()!;
+    await this.page.mouse.move(viewport.width / 2, viewport.height / 2);
+    await this.page.mouse.wheel(0, -100_000);
+    await this.page.waitForTimeout(200);
+  }
+
   /** Saves the stories with these titles from the front page. */
   async addFavourites(...titles: string[]) {
     for (const title of titles) {
-      const tile = this.page.getByRole('group', { name: title });
-      await tile.scrollIntoViewIfNeeded();
+      const tile = await this.findStory(title);
       await tile.getByRole('button', { name: 'Add to favourites' }).click();
       await expect(tile.getByRole('button', { name: 'Remove from favourites' })).toBeVisible();
     }
+    await this.scrollToTop();
   }
 }
 
