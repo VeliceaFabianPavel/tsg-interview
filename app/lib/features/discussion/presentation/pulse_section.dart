@@ -30,7 +30,11 @@ class PulseSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Semantics(header: true, container: true, child: Text('Discussion pulse', style: text.titleLarge)),
+          Semantics(
+            header: true,
+            container: true,
+            child: Text('Discussion pulse', style: text.titleLarge),
+          ),
           const SizedBox(height: 4),
           Text('The shape of the conversation, read from the whole comment tree.', style: muted),
           const SizedBox(height: 16),
@@ -142,15 +146,26 @@ class _Figures extends StatelessWidget {
           bottom: bottom ? BorderSide(color: palette.line) : BorderSide.none,
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            f.$1,
-            style: TextStyle(fontFamily: Fonts.mono, fontSize: 22, color: palette.ink, height: 1.2),
-          ),
-          Text(f.$2, style: text.bodySmall),
-        ],
+      // Read as one phrase ("38 comments"); otherwise a screen reader
+      // reads the grid row by row and the numbers lose their labels.
+      child: Semantics(
+        label: '${f.$1} ${f.$2}',
+        excludeSemantics: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              f.$1,
+              style: TextStyle(
+                fontFamily: Fonts.mono,
+                fontSize: 22,
+                color: palette.ink,
+                height: 1.2,
+              ),
+            ),
+            Text(f.$2, style: text.bodySmall),
+          ],
+        ),
       ),
     );
     return Container(

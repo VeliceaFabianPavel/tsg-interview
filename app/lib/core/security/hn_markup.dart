@@ -113,6 +113,11 @@ class _Parser {
   var _inPre = false;
   final _code = StringBuffer();
 
+  /// Inside `<script>` or `<style>` (never sent by Hacker News, which
+  /// escapes markup), everything up to the closing tag is dropped, the way
+  /// a browser would not display it either.
+  String? _droppingUntil;
+
   static final _tag = RegExp(r'<\s*(/?)\s*([a-zA-Z]+)([^>]*)>');
   static final _href = RegExp(
     r'''href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))''',
@@ -138,7 +143,7 @@ class _Parser {
   }
 
   void _addText(String raw) {
-    if (raw.isEmpty) return;
+    if (raw.isEmpty || _droppingUntil != null) return;
     final text = HnMarkup.decodeEntities(raw);
     if (_inPre) {
       _code.write(text);
@@ -148,7 +153,13 @@ class _Parser {
   }
 
   void _handleTag({required bool closing, required String name, required String attributes}) {
+    if (_droppingUntil != null) {
+      if (closing && name == _droppingUntil) _droppingUntil = null;
+      return;
+    }
     switch (name) {
+      case 'script' || 'style' when !closing:
+        _droppingUntil = name;
       case 'p' when !closing:
         _endParagraph();
       case 'br':
