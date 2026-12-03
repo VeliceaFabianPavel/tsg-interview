@@ -74,9 +74,16 @@ class _FrontPageScreenState extends ConsumerState<FrontPageScreen> {
     final data = async.value;
     final now = ref.watch(clockProvider).now();
 
-    final subtitle = data == null
-        ? 'Hacker News'
-        : 'Hacker News · ${data.stories.length} stories · updated ${DateFormat.Hm().format(data.fetchedAt)}';
+    final String subtitle;
+    if (data == null) {
+      subtitle = 'Hacker News';
+    } else if (data.query.trim().isNotEmpty) {
+      // While filtering, say how much of the page is left.
+      subtitle = 'Hacker News · ${data.visible.length} of ${data.stories.length} stories';
+    } else {
+      subtitle =
+          'Hacker News · ${data.stories.length} stories · updated ${DateFormat.Hm().format(data.fetchedAt)}';
+    }
 
     return Scaffold(
       body: SafeArea(
