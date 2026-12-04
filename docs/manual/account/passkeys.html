@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add a passkey, sign in with it, remove it.">
+  <title>Using passkeys · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="account/passkeys.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>Using passkeys</h1>
+        <p class="lead">A passkey signs you in with your fingerprint, your face or your screen lock instead of your password. It is stored on your device or in your password manager, it works only on Dispatch, and it cannot be guessed, reused or phished.</p>
+
+        <section class="requirement" aria-labelledby="before">
+          <h2 id="before">Before you start</h2>
+          <ul>
+            <li>Sign in with your password.</li>
+            <li>A device with a screen lock, and a passkey provider: Google Password Manager on Android, iCloud Keychain on iPhone and Mac, Windows Hello, a browser's password manager, or a security key.</li>
+          </ul>
+        </section>
+
+        <h2 id="add">Add a passkey</h2>
+        <ol class="steps">
+          <li><span class="cmd">Select <span class="ui">Account</span>, then <span class="ui">Add a passkey</span> <span class="co">1</span>.</span></li>
+          <li>
+            <span class="cmd">Give the passkey a name you will recognise, such as <em>Laptop</em> or <em>Pixel phone</em>, and select <span class="ui">Continue</span>.</span>
+            <span class="info">The name is only for you, to tell your passkeys apart. It can have up to 60 characters.</span>
+          </li>
+          <li>
+            <span class="cmd">Confirm with your fingerprint, face or screen lock in the window your device shows.</span>
+            <span class="stepresult">Dispatch says <em>Passkey added. You can now sign in with it.</em></span>
+          </li>
+        </ol>
+        <figure>
+          <img src="../images/passkey-name.png" alt="The Name this passkey dialog with Laptop typed in the Passkey name field, and the Continue button." width="2560" height="2200">
+          <figcaption><span class="fig">Figure 1.</span> Naming a new passkey.</figcaption>
+          <ol class="legend"><li><span class="co">1</span> Passkey name</li><li><span class="co">2</span> Continue to the device's prompt</li></ol>
+        </figure>
+        <section class="result" aria-labelledby="result">
+          <h2 id="result">Result</h2>
+          <p>The passkey is listed on the account page with its name, the day it was added and, after its first use, the day it was last used. <em>synced</em> means your password manager copies it to your other devices; <em>this device only</em> means it stays on the device or key that holds it.</p>
+        </section>
+        <figure>
+          <img src="../images/account-passkey.png" alt="The Passkeys section of the account page listing a passkey named Laptop, with a bin button to remove it." width="2560" height="2200">
+          <figcaption><span class="fig">Figure 2.</span> A passkey on the account page.</figcaption>
+          <ol class="legend"><li><span class="co">1</span> The passkey</li><li><span class="co">2</span> Remove it</li></ol>
+        </figure>
+        <p>An account can have up to 20 passkeys: add one for each device you use that does not share passkeys with the others.</p>
+
+        <h2 id="sign-in">Sign in with a passkey</h2>
+        <p>On the sign-in screen, select <span class="ui">Sign in with a passkey</span>. You do not type your email address. See <a href="../getting-started/sign-in.html#passkey">Signing in</a>.</p>
+
+        <h2 id="remove">Remove a passkey</h2>
+        <p>Remove a passkey when you lose the device that holds it, or stop using it.</p>
+        <ol class="steps">
+          <li><span class="cmd">On the account page, select the bin next to the passkey <span class="co">2</span>.</span></li>
+          <li><span class="cmd">Confirm with <span class="ui">Remove</span>.</span>
+            <span class="stepresult">Dispatch says <em>Passkey removed</em>. The passkey no longer signs you in.</span></li>
+          <li><span class="cmd">Also delete it from your device or password manager, so it is not offered any more.</span></li>
+        </ol>
+
+        <h2 id="messages">Messages</h2>
+        <table>
+          <thead><tr><th>Message</th><th>What it means</th></tr></thead>
+          <tbody>
+            <tr><td>No passkey for Dispatch was found on this device.</td><td>This device has no passkey for Dispatch. Sign in with your password and add one, or use a phone that has one.</td></tr>
+            <tr><td>This device already holds a passkey for your account.</td><td>There is nothing to add: you can already sign in with this device.</td></tr>
+            <tr><td>This account already has 20 passkeys. Remove one first.</td><td>Remove a passkey you no longer use.</td></tr>
+            <tr><td>This device does not support passkeys.</td><td>Use your password, or a newer device or browser.</td></tr>
+            <tr><td>Passkeys are not set up for this server.</td><td>The phone app and the server are not linked yet. Your administrator can fix it: see <a href="../admin/building-the-apps.html#passkeys">Passkeys on Android and iOS</a>.</td></tr>
+          </tbody>
+        </table>
+        <p>If you close the device's window without confirming, nothing happens and no message is shown.</p>
+
+        <section class="related">
+          <h2>Related topics</h2>
+          <ul>
+            <li><a href="../help/privacy-and-security.html">Privacy and security</a></li>
+            <li><a href="../account/signing-out.html">Signing out and sessions</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

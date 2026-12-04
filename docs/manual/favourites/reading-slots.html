@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When each favourite is placed in the calendar, and why.">
+  <title>How reading slots work · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="favourites/reading-slots.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>How reading slots work</h1>
+        <p class="lead">Dispatch does not put a story at a random time. Each event goes on the day the story was published, in a window of time set aside for reading on that kind of day.</p>
+
+        <h2 id="rule">The rule</h2>
+        <table>
+          <thead><tr><th>The story was published on</th><th>Kind of day</th><th class="num">Reading slot</th></tr></thead>
+          <tbody>
+            <tr><td>Monday, Wednesday or Friday</td><td>odd</td><td class="num">14:00–20:00</td></tr>
+            <tr><td>Tuesday or Thursday</td><td>even</td><td class="num">12:00–18:00</td></tr>
+            <tr><td>Saturday or Sunday</td><td>weekend</td><td class="num">08:00–12:00</td></tr>
+          </tbody>
+        </table>
+        <p>Days are counted from Monday, the first day of the week: Monday is day 1 (odd), Tuesday day 2 (even), and so on up to Friday. The weekend has its own, earlier window.</p>
+
+        <h2 id="examples">Examples</h2>
+        <table>
+          <thead><tr><th>Published</th><th>Event</th></tr></thead>
+          <tbody>
+            <tr><td>Thursday 3 December, 11:05</td><td>Thursday 3 December, 12:00–18:00</td></tr>
+            <tr><td>Tuesday 1 December, 21:50</td><td>Tuesday 1 December, 12:00–18:00: the same day, even though the window had already passed</td></tr>
+            <tr><td>Monday 30 November, 07:30</td><td>Monday 30 November, 14:00–20:00</td></tr>
+            <tr><td>Saturday 28 November, 20:25</td><td>Saturday 28 November, 08:00–12:00</td></tr>
+          </tbody>
+        </table>
+        <p>A story can therefore land in the past: the slot belongs to the day of the story, not to today. The event is still useful as a record of what you meant to read that day, and the calendar keeps the link.</p>
+
+        <h2 id="time-zone">Time zones</h2>
+        <p>Days and hours are those of the device's time zone, the same as the dates shown next to each story. A story posted at 23:30 on Monday in London is posted at 01:30 on Tuesday in Bucharest, so a reader in Bucharest gets a Tuesday slot. On the days the clocks change, the window keeps its hours on the clock: 08:00–12:00 stays 08:00–12:00.</p>
+        <p>The calendar sheet names the time zone it uses, for example <em>times in Eastern European Standard Time</em>.</p>
+
+        <h2 id="see">Where you see the slot</h2>
+        <ul>
+          <li>Under each story on the favourites page.</li>
+          <li>In the list of events on the <span class="ui">Add to calendar</span> sheet, before anything is saved.</li>
+        </ul>
+
+        <section class="related">
+          <h2>Related topics</h2>
+          <ul>
+            <li><a href="../favourites/adding-to-calendar.html">Adding favourites to your calendar</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

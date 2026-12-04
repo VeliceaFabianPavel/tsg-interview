@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What to do when something does not work as expected.">
+  <title>Troubleshooting · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="help/troubleshooting.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>Troubleshooting</h1>
+        <p class="lead">Find the situation that matches yours. If none does, ask the person who runs your Dispatch server.</p>
+
+        <h2 id="loading">Stories do not load</h2>
+        <dl class="terms">
+          <dt>Could not load. The server could not be reached. Check your connection and try again.</dt>
+          <dd>Your device is offline, or Hacker News is not answering. Check the connection, then select <span class="ui">Try again</span>. Favourites you saved before are still there and keep their saved details.</dd>
+          <dt>The front page is empty</dt>
+          <dd>Hacker News answered with no stories, which can happen for a moment. Pull down to load again, or reload the page in a browser.</dd>
+          <dt>No matching stories</dt>
+          <dd>The filter is hiding every story. Select the cross next to the filter to show them all.</dd>
+        </dl>
+
+        <h2 id="signing-in">Signing in</h2>
+        <dl class="terms">
+          <dt>The email address or password is not correct.</dt>
+          <dd>Check the address and the password (select the eye icon to see it). Upper and lower case matter in passwords.</dd>
+          <dt>Too many unsuccessful attempts. Try again in …</dt>
+          <dd>The email address is locked for a short time after repeated wrong passwords. Wait, or sign in with a passkey. See <a href="../getting-started/sign-in.html#locked">If sign-in is refused</a>.</dd>
+          <dt>Your session has ended. Please sign in again.</dt>
+          <dd>The session expired, or someone signed out on all devices. Sign in again. See <a href="../account/signing-out.html#lifetime">How long a session lasts</a>.</dd>
+          <dt>I signed in, but I am asked to sign in every time I open the browser.</dt>
+          <dd>The browser deletes cookies when it closes, or blocks them for this site. Allow cookies for the Dispatch site.</dd>
+        </dl>
+
+        <h2 id="passkeys">Passkeys</h2>
+        <dl class="terms">
+          <dt>No passkey is offered when I sign in.</dt>
+          <dd>The passkey is on another device. Choose the option to use another device in the window that opens, and scan the code with your phone. Or sign in with your password and <a href="../account/passkeys.html#add">add a passkey</a> on this device.</dd>
+          <dt>Passkeys are not set up for this server.</dt>
+          <dd>On a phone, the app must be linked to the server's domain. This is done by the administrator: see <a href="../admin/building-the-apps.html#passkeys">Passkeys on Android and iOS</a>.</dd>
+        </dl>
+
+        <h2 id="calendar">Calendar</h2>
+        <dl class="terms">
+          <dt>Calendar access was refused.</dt>
+          <dd>Allow calendar access for Dispatch in the system settings (<em>Settings › Apps › Dispatch › Permissions</em> on Android, <em>Settings › Privacy › Calendars</em> on iPhone), then select <span class="ui">Try again</span>.</dd>
+          <dt>No calendar on this device accepts new events.</dt>
+          <dd>Add an account with a calendar, such as a Google or iCloud account, in the system settings.</dd>
+          <dt>The event is on a day in the past.</dt>
+          <dd>This is expected: the event goes on the day the story was published. See <a href="../favourites/reading-slots.html">How reading slots work</a>.</dd>
+          <dt>The times are not what I expected.</dt>
+          <dd>The slots use your device's time zone. Check the zone named on the calendar sheet and the time zone of your device.</dd>
+          <dt>Nothing happens when I open the calendar file.</dt>
+          <dd>Your computer may not have an app for .ics files. Import the file into your calendar instead, for example in Google Calendar under <em>Settings › Import &amp; export</em>.</dd>
+        </dl>
+
+        <h2 id="links">Links</h2>
+        <dl class="terms">
+          <dt>A link in a comment cannot be selected.</dt>
+          <dd>Dispatch opens only web addresses (http and https). Other kinds of link are shown as text on purpose, because they could run code or open another app.</dd>
+        </dl>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

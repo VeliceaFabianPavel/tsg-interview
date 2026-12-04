@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign out on this device or on all of them; when a session ends.">
+  <title>Signing out and sessions · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="account/signing-out.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>Signing out and sessions</h1>
+        <p class="lead">Each device you sign in on has its own session. You can end the session on this device, or on every device at once.</p>
+
+        <figure>
+          <img src="../images/account.png" alt="The account page: Profile, Passkeys with an Add a passkey button, Appearance, and Sessions with Sign out and Sign out on all devices." width="2560" height="2200">
+          <figcaption><span class="fig">Figure 1.</span> The account page.</figcaption>
+          <ol class="legend">
+            <li><span class="co">1</span> Add a passkey</li>
+            <li><span class="co">2</span> Appearance</li>
+            <li><span class="co">3</span> Sign out on this device</li>
+            <li><span class="co">4</span> Sign out on all devices</li>
+          </ol>
+        </figure>
+
+        <h2 id="this-device">Sign out on this device</h2>
+        <ol class="steps">
+          <li><span class="cmd">Select <span class="ui">Account</span>, then <span class="ui">Sign out</span> <span class="co">3</span>.</span>
+            <span class="stepresult">The sign-in screen opens. Your favourites stay on the device for the next time you sign in.</span></li>
+        </ol>
+
+        <h2 id="everywhere">Sign out on all devices</h2>
+        <p>Do this if you lose a phone, or signed in on a computer that is not yours.</p>
+        <ol class="steps">
+          <li><span class="cmd">Select <span class="ui">Account</span>, then <span class="ui">Sign out on all devices</span> <span class="co">4</span>.</span></li>
+          <li><span class="cmd">Confirm with <span class="ui">Sign out everywhere</span>.</span></li>
+        </ol>
+        <figure class="narrow">
+          <img src="../images/sign-out-everywhere.png" alt="A dialog: Sign out on all devices? Every session of your account ends, including this one. Cancel and Sign out everywhere." width="2560" height="2200">
+          <figcaption><span class="fig">Figure 2.</span> Confirming.</figcaption>
+        </figure>
+        <section class="result" aria-labelledby="result">
+          <h2 id="result">Result</h2>
+          <p>Every session of your account ends, including this one. The other devices show the sign-in screen the next time they contact the server, with the message <em>Your session has ended. Please sign in again.</em></p>
+        </section>
+        <div class="note"><p><strong>Note</strong> Signing out does not remove passkeys. If a lost device holds a passkey that is not protected by a screen lock, also <a href="../account/passkeys.html#remove">remove that passkey</a>.</p></div>
+
+        <h2 id="lifetime">How long a session lasts</h2>
+        <p>You stay signed in while you use Dispatch. A session ends by itself:</p>
+        <ul>
+          <li>after 30 days without using Dispatch on that device, or</li>
+          <li>90 days after you signed in, even if you used it every day.</li>
+        </ul>
+        <p>When a session ends, Dispatch shows the sign-in screen with <em>Your session has ended. Please sign in again.</em> Nothing on the device is lost.</p>
+        <p>A session also ends at once if the server sees signs that its sign-in token was copied and used somewhere else. Sign in again; if it happens often, sign out on all devices.</p>
+
+        <section class="related">
+          <h2>Related topics</h2>
+          <ul>
+            <li><a href="../help/privacy-and-security.html">Privacy and security</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

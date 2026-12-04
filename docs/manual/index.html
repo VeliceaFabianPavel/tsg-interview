@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dispatch is a Hacker News reader that finds a place in your calendar for the stories worth your time.">
+  <title>About Dispatch · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/manual.css">
+  <script src="assets/toc.js" defer></script>
+  <script src="assets/manual.js" defer></script>
+</head>
+<body data-root="" data-topic="index.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>About Dispatch</h1>
+        <p class="lead">Dispatch shows the Hacker News front page, lets you keep the stories you want to read, and puts them in your calendar at a time set aside for reading.</p>
+
+        <figure>
+          <img src="images/front-page-plain.png" alt="The Dispatch front page in a web browser: a list of twenty stories with their points, comments, author and date." width="2560" height="1640">
+          <figcaption><span class="fig">Figure 1.</span> Dispatch in a web browser.</figcaption>
+        </figure>
+
+        <h2 id="what-you-can-do">What you can do</h2>
+        <ul class="cards">
+          <li><a href="reading/front-page.html"><strong>Read the front page</strong><span>Every story with its points, comments, author and date.</span></a></li>
+          <li><a href="reading/discussion.html"><strong>Follow a discussion</strong><span>The comments of a story, with long threads folded away.</span></a></li>
+          <li><a href="reading/discussion-pulse.html"><strong>See the pulse</strong><span>How lively a discussion is, before you read it.</span></a></li>
+          <li><a href="favourites/keeping-favourites.html"><strong>Keep favourites</strong><span>Save stories on your device for later.</span></a></li>
+          <li><a href="favourites/adding-to-calendar.html"><strong>Plan your reading</strong><span>Add favourites to your calendar in reading slots.</span></a></li>
+          <li><a href="account/passkeys.html"><strong>Sign in with a passkey</strong><span>Your fingerprint, face or screen lock instead of a password.</span></a></li>
+        </ul>
+
+        <h2 id="where-it-runs">Where Dispatch runs</h2>
+        <p>Dispatch is the same app on three platforms. Everything in this manual applies to all of them; where a platform differs, the topic says so.</p>
+        <table>
+          <thead><tr><th>Platform</th><th>Calendar</th><th>Passkeys</th></tr></thead>
+          <tbody>
+            <tr><td>Android phone</td><td>Events go straight into a calendar on the phone.</td><td>From Google Password Manager or another passkey provider.</td></tr>
+            <tr><td>iPhone</td><td>Events go straight into a calendar on the phone.</td><td>From iCloud Keychain or another passkey provider.</td></tr>
+            <tr><td>Web browser</td><td>Events are saved in a calendar file that you open with your calendar app.</td><td>From the browser, the operating system or a security key.</td></tr>
+          </tbody>
+        </table>
+        <p>The screen adapts to the window: on a phone the sections are at the bottom of the screen, on a wider screen they are on the left.</p>
+
+        <h2 id="how-this-manual-works">How this manual is organised</h2>
+        <p>Each topic covers one task. Most have three parts:</p>
+        <dl class="terms">
+          <dt>Before you start</dt>
+          <dd>What you need before the first step.</dd>
+          <dt>Steps</dt>
+          <dd>What to do, in order. A number in a circle, such as <span class="co">2</span>, points to the same number on the figure next to the step.</dd>
+          <dt>Result</dt>
+          <dd>What you see when the task is done.</dd>
+        </dl>
+        <p>Names of buttons and other controls are written in bold, the way they appear on the screen: for example <span class="ui">Add all to calendar</span>. To find a topic, use the list on the left or the search box at the top (press <kbd>/</kbd> to jump to it).</p>
+        <p>The figures in this manual are taken from the app itself, with invented stories, by the automated tests that check each release.</p>
+
+        <div class="note"><p><strong>Note</strong> Dispatch is not made by Hacker News or Y Combinator. It reads the public Hacker News API provided by Algolia.</p></div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

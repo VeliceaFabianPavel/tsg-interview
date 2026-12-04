@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build the web, Android and iOS apps and connect them to a server.">
+  <title>Building the apps · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="admin/building-the-apps.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>Building the apps</h1>
+        <p class="lead">The web, Android and iOS apps are built from the same Flutter project in the <code>app</code> folder. Each needs to know where the account server is.</p>
+
+        <section class="requirement" aria-labelledby="before">
+          <h2 id="before">Before you start</h2>
+          <ul>
+            <li>Flutter 3.50 or later.</li>
+            <li>For Android: the Android SDK. For iOS: a Mac with Xcode and an Apple developer account.</li>
+            <li>A running account server; see <a href="../admin/running-the-server.html">Running the account server</a>.</li>
+          </ul>
+        </section>
+
+        <h2 id="web">Web</h2>
+        <pre><code>cd app
+flutter build web --release --csp --no-web-resources-cdn</code></pre>
+        <p>Serve <code>app/build/web</code> from the account server (<code>DISPATCH_WEB_ROOT</code>). The web app then finds the API on its own address, at <code>/api/v1/</code>. <code>--csp</code> and <code>--no-web-resources-cdn</code> make the build work under the server's strict Content Security Policy, with every file served by the server itself.</p>
+
+        <h2 id="mobile">Android and iOS</h2>
+        <p>Give the address of the account server when you build:</p>
+        <pre><code>flutter build appbundle --release \
+  --dart-define=DISPATCH_API_URL=https://dispatch.example.com/api/v1/
+
+flutter build ipa --release \
+  --dart-define=DISPATCH_API_URL=https://dispatch.example.com/api/v1/</code></pre>
+        <p>The app refuses an address that is not HTTPS, except <code>localhost</code> and the Android emulator's <code>10.0.2.2</code>. Without <code>DISPATCH_API_URL</code>, it uses <code>http://10.0.2.2:8787/api/v1/</code>, which reaches a server running on the computer from the Android emulator.</p>
+        <p>The optional <code>HN_API_URL</code> changes the Hacker News API (default <code>https://hn.algolia.com/api/v1/</code>).</p>
+
+        <h2 id="passkeys">Passkeys on Android and iOS</h2>
+        <p>A phone lets an app use a site's passkeys only when the site says it trusts the app. The account server publishes that statement for you once it knows the app.</p>
+        <h3>Android</h3>
+        <ol class="steps">
+          <li><span class="cmd">Find the SHA-256 fingerprint of your signing certificate.</span>
+        <pre><code>keytool -list -v -keystore release.jks -alias release</code></pre>
+            <span class="info">For apps signed by Google Play, copy it from <em>Play Console › Test and release › App integrity</em>.</span></li>
+          <li><span class="cmd">Start the server with the package name and the fingerprint.</span>
+        <pre><code>DISPATCH_ANDROID_PACKAGE=ro.velicea.dispatch
+DISPATCH_ANDROID_CERT_SHA256=AB:CD:...:EF</code></pre>
+            <span class="stepresult">The server answers <code>/.well-known/assetlinks.json</code>.</span></li>
+        </ol>
+        <h3>iOS</h3>
+        <ol class="steps">
+          <li><span class="cmd">In <code>app/ios/Flutter/Passkeys.xcconfig</code>, set <code>DISPATCH_PASSKEY_DOMAIN</code> to the server's domain (<code>DISPATCH_RP_ID</code>).</span>
+            <span class="info">It fills the app's <code>webcredentials:</code> associated domain.</span></li>
+          <li><span class="cmd">Start the server with the app identifier.</span>
+        <pre><code>DISPATCH_APPLE_APP_ID=TEAMID.ro.velicea.dispatch</code></pre>
+            <span class="stepresult">The server answers <code>/.well-known/apple-app-site-association</code>.</span></li>
+        </ol>
+        <div class="note"><p><strong>Note</strong> Both files must be reachable over HTTPS on the passkey domain itself. Phones cache them, so a change can take a while to reach devices that already installed the app.</p></div>
+
+        <h2 id="calendar-permission">Calendar permission</h2>
+        <p>The apps ask for calendar access the first time someone adds an event. The text of the request is in <code>android/app/src/main/AndroidManifest.xml</code> (permissions) and in <code>ios/Runner/Info.plist</code> (<code>NSCalendarsFullAccessUsageDescription</code> and related keys).</p>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The details of a story and its comments; folding long threads.">
+  <title>Reading a discussion · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="reading/discussion.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>Reading a discussion</h1>
+        <p class="lead">The discussion page shows a story in full: its details, the discussion pulse and every comment, as a tree in which replies sit under the comment they answer.</p>
+
+        <section class="requirement" aria-labelledby="before">
+          <h2 id="before">Before you start</h2>
+          <ul><li>Open the discussion: on the front page or the favourites page, select the number of comments of a story.</li></ul>
+        </section>
+
+        <figure>
+          <img src="../images/discussion.png" alt="The discussion page of a story: Back, Add to calendar and Add to favourites in the top bar; the title, points, comments, author and date; Read the article and Open on Hacker News; the start of the discussion pulse." width="2560" height="2000">
+          <figcaption><span class="fig">Figure 1.</span> The top of the discussion page.</figcaption>
+          <ol class="legend">
+            <li><span class="co">1</span> Back to the list</li>
+            <li><span class="co">2</span> Open the article in your browser</li>
+            <li><span class="co">3</span> Open the discussion on news.ycombinator.com</li>
+            <li><span class="co">4</span> Add this story to your calendar</li>
+            <li><span class="co">5</span> Save it to your favourites</li>
+            <li><span class="co">6</span> The discussion pulse</li>
+          </ol>
+        </figure>
+
+        <h2 id="details">The story</h2>
+        <p>The top of the page repeats the story's site, title, points, comments, author and full date. Posts without a link, such as Ask HN, show their text here, and have only <span class="ui">Open on Hacker News</span> <span class="co">3</span>.</p>
+        <p>Under the story is the <a href="../reading/discussion-pulse.html">discussion pulse</a> <span class="co">6</span>: a summary of the whole discussion in a few figures.</p>
+
+        <h2 id="comments">Read the comments</h2>
+        <p>Each comment shows its author and how long ago it was written. Replies are indented under the comment they answer. A deleted comment that has replies is shown as <em>[deleted]</em>, so the replies keep their place.</p>
+        <figure>
+          <img src="../images/discussion-comments.png" alt="A thread of comments, indented by level, with a Hide 5 replies button under a comment." width="2560" height="1800">
+          <figcaption><span class="fig">Figure 2.</span> Comments and their replies.</figcaption>
+          <ol class="legend"><li><span class="co">1</span> Fold the replies of this comment</li></ol>
+        </figure>
+
+        <h2 id="fold">Fold a long thread</h2>
+        <ol class="steps">
+          <li>
+            <span class="cmd">Under the comment, select <span class="ui">Hide N replies</span> <span class="co">1</span>.</span>
+            <span class="stepresult">The replies disappear and the button becomes <span class="ui">Show N replies</span>.</span>
+          </li>
+          <li><span class="cmd">To read them again, select <span class="ui">Show N replies</span>.</span></li>
+        </ol>
+
+        <h2 id="links">Links in comments</h2>
+        <p>Links in comments open in your browser. A link that is not a web address, such as one that would run a script, is shown as plain text and cannot be selected. Formatting that Hacker News does not allow is shown as plain text too.</p>
+
+        <section class="related">
+          <h2>Related topics</h2>
+          <ul>
+            <li><a href="../reading/discussion-pulse.html">Understanding the discussion pulse</a></li>
+            <li><a href="../favourites/adding-to-calendar.html">Adding favourites to your calendar</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

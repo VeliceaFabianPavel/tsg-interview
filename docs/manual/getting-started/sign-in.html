@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sign in with your password or with a passkey.">
+  <title>Signing in · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="getting-started/sign-in.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>Signing in</h1>
+        <p class="lead">Sign in with your email address and password, or with a passkey if you have added one.</p>
+
+        <figure>
+          <img src="../images/sign-in.png" alt="The Sign in screen: Email and Password fields, the Sign in button, the Sign in with a passkey button and the Create an account link." width="2560" height="1640">
+          <figcaption><span class="fig">Figure 1.</span> The sign-in screen.</figcaption>
+          <ol class="legend">
+            <li><span class="co">1</span> Email address</li>
+            <li><span class="co">2</span> Password</li>
+            <li><span class="co">3</span> Sign in with the password</li>
+            <li><span class="co">4</span> Sign in with a passkey</li>
+            <li><span class="co">5</span> Create an account instead</li>
+          </ol>
+        </figure>
+
+        <h2 id="password">Sign in with your password</h2>
+        <ol class="steps">
+          <li><span class="cmd">Enter your email address <span class="co">1</span> and your password <span class="co">2</span>.</span></li>
+          <li><span class="cmd">Select <span class="ui">Sign in</span> <span class="co">3</span>.</span></li>
+        </ol>
+
+        <h2 id="passkey">Sign in with a passkey</h2>
+        <section class="requirement" aria-labelledby="passkey-before">
+          <h2 id="passkey-before">Before you start</h2>
+          <ul><li>A passkey for your account on this device, or on a phone or security key near you. See <a href="../account/passkeys.html">Using passkeys</a>.</li></ul>
+        </section>
+        <ol class="steps">
+          <li>
+            <span class="cmd">Select <span class="ui">Sign in with a passkey</span> <span class="co">4</span>.</span>
+            <span class="info">You do not need to type your email address: the passkey tells Dispatch which account it belongs to.</span>
+          </li>
+          <li>
+            <span class="cmd">Choose your passkey and confirm with your fingerprint, face or screen lock.</span>
+            <span class="info">The device shows its own window for this. To use a passkey on your phone from a computer, choose the option to use another device and scan the code with the phone.</span>
+          </li>
+        </ol>
+
+        <section class="result" aria-labelledby="result">
+          <h2 id="result">Result</h2>
+          <p>The front page opens. Dispatch keeps you signed in on this device: when you open it again, you go straight to the front page.</p>
+        </section>
+
+        <h2 id="locked">If sign-in is refused</h2>
+        <p>When the email address or password is wrong, Dispatch says <em>The email address or password is not correct.</em> It does not say which of the two is wrong, so that nobody can find out which addresses have an account.</p>
+        <p>After five wrong passwords in a row, the address is locked for 30 seconds. Each further wrong password doubles the wait, up to 15 minutes. The message says how long to wait. During that time you can still sign in with a passkey.</p>
+        <div class="note"><p><strong>Note</strong> The lock is always temporary, so nobody can lock you out of your account for good by typing wrong passwords on purpose.</p></div>
+
+        <section class="related">
+          <h2>Related topics</h2>
+          <ul>
+            <li><a href="../account/signing-out.html">Signing out and sessions</a></li>
+            <li><a href="../help/troubleshooting.html">Troubleshooting</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

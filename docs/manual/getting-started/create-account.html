@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Register with your name, email address and a password.">
+  <title>Creating an account · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="getting-started/create-account.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>Creating an account</h1>
+        <p class="lead">An account keeps your favourites apart from those of other people who use the same device, and lets you sign in with a passkey.</p>
+
+        <section class="requirement" aria-labelledby="before">
+          <h2 id="before">Before you start</h2>
+          <ul>
+            <li>An email address. Dispatch does not send email; the address is the name you sign in with.</li>
+            <li>A password of at least 12 characters. A few unrelated words make a good one, for example <code>river stone lamp 42</code>.</li>
+          </ul>
+        </section>
+
+        <h2 id="steps">Steps</h2>
+        <ol class="steps">
+          <li>
+            <span class="cmd">Open Dispatch and select <span class="ui">Create an account</span>.</span>
+            <span class="info">The link is below the sign-in form.</span>
+          </li>
+          <li>
+            <span class="cmd">Enter your name <span class="co">1</span> and your email address <span class="co">2</span>.</span>
+            <span class="info">Your name can have up to 60 characters. It is shown on your account page only.</span>
+          </li>
+          <li>
+            <span class="cmd">Choose a password <span class="co">3</span>.</span>
+            <span class="info">Select the eye icon to see what you typed. The password must have between 12 and 128 characters and must not contain your email address. Passwords that are easy to guess, such as <code>password123456</code> or <code>qwertyuiopas</code>, are refused.</span>
+          </li>
+          <li>
+            <span class="cmd">Select <span class="ui">Create account</span> <span class="co">4</span>.</span>
+          </li>
+        </ol>
+
+        <figure>
+          <img src="../images/register.png" alt="The Create an account form with the Name, Email and Password fields filled in." width="2560" height="1640">
+          <figcaption><span class="fig">Figure 1.</span> Creating an account.</figcaption>
+          <ol class="legend">
+            <li><span class="co">1</span> Name</li>
+            <li><span class="co">2</span> Email address</li>
+            <li><span class="co">3</span> Password</li>
+            <li><span class="co">4</span> Create account</li>
+          </ol>
+        </figure>
+
+        <section class="result" aria-labelledby="result">
+          <h2 id="result">Result</h2>
+          <p>You are signed in and the front page opens. You stay signed in on this device until you sign out, or until you have not used Dispatch for 30 days.</p>
+        </section>
+
+        <div class="tip"><p><strong>Tip</strong> Add a passkey next: it signs you in with your fingerprint, face or screen lock, and it cannot be phished. See <a href="../account/passkeys.html">Using passkeys</a>.</p></div>
+
+        <h2 id="if-it-fails">If the account is not created</h2>
+        <table>
+          <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>This password is too easy to guess. Try a few unrelated words.</td><td>Choose a longer password made of words that do not belong together.</td></tr>
+            <tr><td>Your password must not contain your email address.</td><td>Choose a password that does not include your address or the part before the @.</td></tr>
+            <tr><td>This email address cannot be used. If it is yours, sign in instead.</td><td>The address may already have an account: <a href="../getting-started/sign-in.html">sign in</a> instead.</td></tr>
+            <tr><td>Too many attempts. Please wait a moment and try again.</td><td>Many accounts were created from your network in a short time. Wait an hour, or ask your administrator.</td></tr>
+          </tbody>
+        </table>
+
+        <section class="related">
+          <h2>Related topics</h2>
+          <ul>
+            <li><a href="../getting-started/sign-in.html">Signing in</a></li>
+            <li><a href="../help/privacy-and-security.html">Privacy and security</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

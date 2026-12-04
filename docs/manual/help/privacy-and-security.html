@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What is stored where, and how your account is protected.">
+  <title>Privacy and security · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="help/privacy-and-security.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>Privacy and security</h1>
+        <p class="lead">Dispatch keeps as little about you as it can, and keeps most of it on your own device.</p>
+
+        <h2 id="where">What is stored where</h2>
+        <table>
+          <thead><tr><th>Information</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>Favourites</td><td>On your device, separately for each account. Never sent to the account server.</td></tr>
+            <tr><td>Calendar events</td><td>In your calendar, or in the file you downloaded. Dispatch remembers on the device which stories it added, to update them instead of adding them twice.</td></tr>
+            <tr><td>Appearance</td><td>On your device.</td></tr>
+            <tr><td>Name and email address</td><td>On the account server.</td></tr>
+            <tr><td>Password</td><td>Never stored. The server keeps an Argon2id hash of it: enough to check a password, not enough to recover it.</td></tr>
+            <tr><td>Passkeys</td><td>The private key stays on your device or in your password manager. The server keeps only the public key, the name you gave it and when it was used.</td></tr>
+            <tr><td>Sessions</td><td>The server keeps a fingerprint (hash) of each sign-in token, never the token itself, with when it was created and last used.</td></tr>
+            <tr><td>Security log</td><td>The server records sign-ins, failed sign-ins and passkey changes with the network address they came from, so the administrator can investigate misuse.</td></tr>
+          </tbody>
+        </table>
+        <p>Stories and comments are loaded by your device straight from the Hacker News API at hn.algolia.com. The account server never sees what you read.</p>
+
+        <h2 id="protection">How your account is protected</h2>
+        <ul>
+          <li>Everything travels over encrypted connections (HTTPS).</li>
+          <li>Repeated wrong passwords lock the email address for a growing time, and each network is limited in how often it can try to sign in or create accounts.</li>
+          <li>Passkeys work only on the Dispatch site and app, so a fake site cannot trick you into using one.</li>
+          <li>Sign-in tokens are replaced each time they are used. If an old one is used again, the server ends the session, because the token may have been copied.</li>
+          <li>In a browser, the sign-in token is kept in a cookie that scripts on the page cannot read. In the phone apps, it is kept in the system's secure storage (Keystore or Keychain).</li>
+          <li>Text from Hacker News is shown as text: links that are not web addresses are not selectable, and markup that could run code is dropped.</li>
+        </ul>
+
+        <h2 id="what-you-can-do">What you can do</h2>
+        <ul>
+          <li>Use a passkey instead of your password where you can.</li>
+          <li>Use a password you do not use anywhere else.</li>
+          <li>If you lose a device, <a href="../account/signing-out.html#everywhere">sign out on all devices</a> and remove any passkey it held.</li>
+        </ul>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

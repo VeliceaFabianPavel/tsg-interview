@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Figures and a chart that show how lively a discussion is.">
+  <title>Understanding the discussion pulse · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="reading/discussion-pulse.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>Understanding the discussion pulse</h1>
+        <p class="lead">A Hacker News discussion can run to hundreds of comments. The pulse reads the whole tree for you and sums it up in a few figures, so you can tell at a glance whether a discussion is worth a slot in your calendar.</p>
+        <p>The pulse is at the top of every discussion page, under the story. It is worked out on your device from the comments Hacker News returns; nothing is sent anywhere.</p>
+
+        <figure>
+          <img src="../images/discussion-pulse.png" alt="The discussion pulse: 38 comments, 15 people, 6 levels deep, 229 points per hour; a bar chart of comments per hour; the most active people; the liveliest threads." width="1680" height="1924">
+          <figcaption><span class="fig">Figure 1.</span> The discussion pulse of a busy story.</figcaption>
+          <ol class="legend">
+            <li><span class="co">1</span> The four figures</li>
+            <li><span class="co">2</span> Comments per hour after posting</li>
+            <li><span class="co">3</span> The most active people</li>
+            <li><span class="co">4</span> The liveliest threads</li>
+          </ol>
+        </figure>
+
+        <h2 id="figures">The figures</h2>
+        <table>
+          <thead><tr><th>Figure</th><th>What it counts</th><th>What it tells you</th></tr></thead>
+          <tbody>
+            <tr><td>comments</td><td>Every comment that still has an author and text, at any depth.</td><td>The size of the discussion.</td></tr>
+            <tr><td>people</td><td>Different authors among those comments.</td><td>Many comments from few people often means a back-and-forth between a handful of them.</td></tr>
+            <tr><td>levels deep</td><td>The deepest reply: 1 when nobody replied to a comment.</td><td>Deep threads are arguments or detailed exchanges; a shallow tree is a list of separate opinions.</td></tr>
+            <tr><td>points per hour</td><td>The story's points divided by the hours since it was posted.</td><td>How fast the story is rising.</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="chart">Comments per hour</h2>
+        <p>The chart has one bar for each of the first 24 hours after the story was posted. The busiest hour is drawn in the accent colour. Under the chart, a sentence says how long the story waited for its first comment, which hour was busiest, what share of the first day's comments came in the first six hours, and how many came after the first day.</p>
+        <p>A tall bar at the start and nothing after means the discussion is over. Bars that keep coming mean people are still talking.</p>
+
+        <h2 id="people">Most active</h2>
+        <p>The five people who wrote the most comments, with a bar for each. The person who posted the story is marked <em>(poster)</em>, and the sentence below says how many comments they wrote. When the poster takes part, the discussion often has first-hand answers.</p>
+
+        <h2 id="threads">Liveliest threads</h2>
+        <p>The three top-level comments with the most replies, with the number of replies, how deep the replies go and the first words of the comment. They are the parts of the discussion where most of the conversation happened; find them in the comments below.</p>
+
+        <div class="tip"><p><strong>Tip</strong> Together with <a href="../favourites/adding-to-calendar.html">the calendar</a>, the pulse helps you plan: save the stories whose discussions are worth it, and read them in your next reading slot.</p></div>
+
+        <section class="related">
+          <h2>Related topics</h2>
+          <ul>
+            <li><a href="../reading/discussion.html">Reading a discussion</a></li>
+            <li><a href="../help/glossary.html">Glossary</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

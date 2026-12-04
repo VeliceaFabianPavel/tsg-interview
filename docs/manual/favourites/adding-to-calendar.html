@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Export favourites to the phone calendar or as a calendar file.">
+  <title>Adding favourites to your calendar · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="favourites/adding-to-calendar.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>Adding favourites to your calendar</h1>
+        <p class="lead">Dispatch adds each story to your calendar as an event in its reading slot, with the title, the author, the link and the date of the story.</p>
+
+        <section class="requirement" aria-labelledby="before">
+          <h2 id="before">Before you start</h2>
+          <ul>
+            <li>At least one favourite. See <a href="../favourites/keeping-favourites.html">Keeping favourites</a>.</li>
+            <li>On a phone: a calendar you can write to, such as your Google or iCloud calendar.</li>
+          </ul>
+        </section>
+
+        <h2 id="open-sheet">Open the calendar sheet</h2>
+        <ol class="steps">
+          <li>
+            <span class="cmd">On the favourites page, select <span class="ui">Add all to calendar</span>.</span>
+            <span class="info">To add a single story, select <span class="ui">Add to calendar</span> under it instead, or the calendar icon at the top of its discussion page.</span>
+            <span class="stepresult">The <span class="ui">Add to calendar</span> sheet opens. It repeats the rule <span class="co">1</span> and lists each event before anything is saved <span class="co">2</span>.</span>
+          </li>
+        </ol>
+        <figure>
+          <img src="../images/calendar-sheet.png" alt="The Add to calendar sheet: the three reading windows, the list of four events with their day and time, and the Download calendar file button." width="2560" height="1640">
+          <figcaption><span class="fig">Figure 1.</span> The calendar sheet in a web browser.</figcaption>
+          <ol class="legend">
+            <li><span class="co">1</span> The reading windows</li>
+            <li><span class="co">2</span> One event per story, with its day and time</li>
+            <li><span class="co">3</span> Save the events</li>
+          </ol>
+        </figure>
+
+        <h2 id="phone">On a phone</h2>
+        <ol class="steps">
+          <li>
+            <span class="cmd">The first time, select <span class="ui">Allow calendar access</span> and allow it in the window the phone shows.</span>
+            <span class="info">Dispatch only adds events. It does not read your appointments.</span>
+          </li>
+          <li>
+            <span class="cmd">Under <span class="ui">Calendar</span>, choose the calendar to add the events to.</span>
+          </li>
+          <li>
+            <span class="cmd">Select <span class="ui">Add N events to calendar</span>.</span>
+          </li>
+        </ol>
+        <section class="result" aria-labelledby="phone-result">
+          <h2 id="phone-result">Result</h2>
+          <p>Dispatch confirms with <em>Saved to your calendar</em> and says how many events were added. A story that was added before is updated in place instead of being added twice; if you deleted its event in the meantime, a new one is created. Select <span class="ui">Done</span>.</p>
+        </section>
+        <p>If you refused calendar access, the sheet says so and tells you where to allow it: <em>Settings › Apps › Dispatch › Permissions</em> on Android, <em>Settings › Privacy › Calendars</em> on iPhone. Then select <span class="ui">Try again</span>.</p>
+
+        <h2 id="web">In a web browser</h2>
+        <p>A web page cannot write into your calendar, so Dispatch saves the events in a calendar file (an .ics file) that your calendar app can open.</p>
+        <ol class="steps">
+          <li>
+            <span class="cmd">Select <span class="ui">Download calendar file</span> <span class="co">3</span>.</span>
+            <span class="stepresult">The browser downloads a file named like <code>dispatch-favourites-20261204.ics</code>, and Dispatch confirms with <em>Calendar file ready</em>.</span>
+          </li>
+          <li>
+            <span class="cmd">Select <span class="ui">Done</span>.</span>
+          </li>
+          <li>
+            <span class="cmd">Open the file with your calendar.</span>
+            <span class="info">Double-click it to open it in Outlook or Apple Calendar. In Google Calendar, use <em>Settings › Import &amp; export › Import</em>.</span>
+          </li>
+        </ol>
+        <figure>
+          <img src="../images/calendar-done.png" alt="A dialog titled Calendar file ready, saying the file was downloaded with four events, and a Done button." width="2560" height="1640">
+          <figcaption><span class="fig">Figure 2.</span> The confirmation after the download.</figcaption>
+        </figure>
+        <p>Each event in the file has the same identifier every time, so importing a newer file again updates the events in most calendar apps instead of adding them twice.</p>
+
+        <h2 id="after">After saving</h2>
+        <p>On the favourites page, each story you added says <em>in your calendar</em>, and its link becomes <span class="ui">Add again</span>.</p>
+        <figure>
+          <img src="../images/favourites-in-calendar.png" alt="The favourites page after the export: each story's slot is followed by in your calendar." width="2560" height="1640">
+          <figcaption><span class="fig">Figure 3.</span> Favourites already in the calendar.</figcaption>
+        </figure>
+
+        <h2 id="event">What an event contains</h2>
+        <table>
+          <thead><tr><th>Field</th><th>Content</th></tr></thead>
+          <tbody>
+            <tr><td>Title</td><td>The title of the story.</td></tr>
+            <tr><td>Time</td><td>The reading slot of the day the story was published.</td></tr>
+            <tr><td>Notes</td><td>The title, the author, the publication date and time zone, the link to the article and the link to the discussion.</td></tr>
+            <tr><td>Link</td><td>The article, or the Hacker News page for posts without a link.</td></tr>
+            <tr><td>Busy</td><td>No. The event shows you as free, so it does not block meetings.</td></tr>
+          </tbody>
+        </table>
+
+        <section class="related">
+          <h2>Related topics</h2>
+          <ul>
+            <li><a href="../favourites/reading-slots.html">How reading slots work</a></li>
+            <li><a href="../help/troubleshooting.html">Troubleshooting</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

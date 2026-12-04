@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install, configure and run the server that holds accounts.">
+  <title>Running the account server · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="admin/running-the-server.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>Running the account server</h1>
+        <p class="lead">The account server keeps user accounts, passkeys and sessions, and can also serve the web app. It is a single program with a single SQLite database file.</p>
+
+        <section class="requirement" aria-labelledby="before">
+          <h2 id="before">Before you start</h2>
+          <ul>
+            <li>Either Docker, or the Dart SDK 3.14 or later and the SQLite 3 library (<code>libsqlite3</code>).</li>
+            <li>For use by others: a domain name and HTTPS in front of the server (a reverse proxy such as Caddy or nginx, or a load balancer).</li>
+          </ul>
+        </section>
+
+        <h2 id="try">Try it on your computer</h2>
+        <ol class="steps">
+          <li><span class="cmd">Build the web app.</span>
+        <pre><code>cd app
+flutter build web --release --csp --no-web-resources-cdn</code></pre></li>
+          <li><span class="cmd">Start the server with the web app.</span>
+        <pre><code>cd ../server
+dart pub get
+DISPATCH_WEB_ROOT=../app/build/web dart run bin/server.dart</code></pre>
+            <span class="stepresult">The server prints its settings and listens on <code>http://localhost:8787</code>. Open that address in a browser.</span></li>
+        </ol>
+        <p>Passkeys work on <code>localhost</code> without HTTPS, so you can try them there too.</p>
+
+        <h2 id="docker">Run it with Docker</h2>
+        <pre><code>docker build -t dispatch-server server/
+docker run -d --name dispatch -p 127.0.0.1:8787:8787 \
+  -v dispatch-data:/var/lib/dispatch \
+  -v "$PWD/app/build/web:/srv/web:ro" \
+  -e DISPATCH_WEB_ROOT=/srv/web \
+  -e DISPATCH_RP_ID=dispatch.example.com \
+  -e DISPATCH_ORIGINS=https://dispatch.example.com \
+  -e DISPATCH_TRUST_PROXY=true \
+  dispatch-server</code></pre>
+        <p>The container runs as an unprivileged user and keeps its database in the <code>dispatch-data</code> volume. The port is published on the loopback address only, for the reverse proxy described in <a href="#https">Put it behind HTTPS</a>.</p>
+
+        <h2 id="settings">Settings</h2>
+        <p>The server is configured with environment variables. It checks them when it starts and refuses to start with a clear message if one is wrong.</p>
+        <table>
+          <thead><tr><th>Variable</th><th>Default</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>DISPATCH_HOST</code></td><td><code>127.0.0.1</code></td><td>Address to listen on. Use <code>0.0.0.0</code> in a container.</td></tr>
+            <tr><td><code>DISPATCH_PORT</code></td><td><code>8787</code></td><td>Port to listen on.</td></tr>
+            <tr><td><code>DISPATCH_DB</code></td><td><code>data/dispatch.db</code></td><td>The SQLite database file. Created with owner-only permissions.</td></tr>
+            <tr><td><code>DISPATCH_RP_ID</code></td><td><code>localhost</code></td><td>The domain passkeys belong to, such as <code>dispatch.example.com</code>. Passkeys created for one domain do not work on another, so choose it once.</td></tr>
+            <tr><td><code>DISPATCH_RP_NAME</code></td><td><code>Dispatch</code></td><td>The name devices show when creating a passkey.</td></tr>
+            <tr><td><code>DISPATCH_ORIGINS</code></td><td><code>http://localhost:&lt;port&gt;</code></td><td>Comma-separated web addresses allowed to use the API and passkeys. Must be HTTPS (except localhost) and on the passkey domain.</td></tr>
+            <tr><td><code>DISPATCH_WEB_ROOT</code></td><td>none</td><td>Folder of the Flutter web build to serve. Without it, the server serves only the API.</td></tr>
+            <tr><td><code>DISPATCH_TRUST_PROXY</code></td><td><code>false</code></td><td>Set to <code>true</code> only behind a reverse proxy, so the client address is read from <code>X-Forwarded-For</code>.</td></tr>
+            <tr><td><code>DISPATCH_NEWS_API</code></td><td><code>https://hn.algolia.com</code></td><td>The Hacker News API the web app may contact (part of its Content Security Policy).</td></tr>
+            <tr><td><code>DISPATCH_SIGN_IN_PER_MINUTE</code></td><td><code>20</code></td><td>Sign-in attempts allowed per client address per minute.</td></tr>
+            <tr><td><code>DISPATCH_REGISTRATIONS_PER_HOUR</code></td><td><code>20</code></td><td>Accounts that can be created per client address per hour.</td></tr>
+            <tr><td><code>DISPATCH_ANDROID_PACKAGE</code></td><td>none</td><td>Android app package, for passkeys in the Android app. See <a href="../admin/building-the-apps.html#passkeys">Passkeys on Android and iOS</a>.</td></tr>
+            <tr><td><code>DISPATCH_ANDROID_CERT_SHA256</code></td><td>none</td><td>SHA-256 fingerprints of the Android signing certificates, comma-separated.</td></tr>
+            <tr><td><code>DISPATCH_APPLE_APP_ID</code></td><td>none</td><td>iOS app identifier (<code>TEAMID.bundle.id</code>), for passkeys in the iOS app.</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="https">Put it behind HTTPS</h2>
+        <p>Run the server on a private address and let a reverse proxy terminate TLS. A minimal Caddy configuration:</p>
+        <pre><code>dispatch.example.com {
+  reverse_proxy 127.0.0.1:8787
+}</code></pre>
+        <p>Then set <code>DISPATCH_TRUST_PROXY=true</code>, <code>DISPATCH_RP_ID=dispatch.example.com</code> and <code>DISPATCH_ORIGINS=https://dispatch.example.com</code>. The server sends Strict-Transport-Security, so browsers keep using HTTPS.</p>
+        <div class="important"><p><strong>Important</strong> Do not set <code>DISPATCH_TRUST_PROXY=true</code> when clients can reach the server directly: they could then pretend to come from any address and get around the rate limits.</p></div>
+
+        <h2 id="operate">Day-to-day operation</h2>
+        <dl class="terms">
+          <dt>Health check</dt>
+          <dd><code>GET /api/v1/health</code> answers <code>{"status":"ok"}</code>.</dd>
+          <dt>Logs</dt>
+          <dd>One line per request on standard output: method, path, status and duration. No addresses, query strings, headers or bodies.</dd>
+          <dt>Housekeeping</dt>
+          <dd>Every 10 minutes the server deletes expired sessions and unfinished passkey ceremonies.</dd>
+          <dt>Backups</dt>
+          <dd>Copy the database while the server runs with SQLite's online backup: <code>sqlite3 data/dispatch.db ".backup backup.db"</code>.</dd>
+          <dt>Stopping</dt>
+          <dd>The server stops cleanly on <kbd>Ctrl</kbd>+<kbd>C</kbd> or SIGTERM, finishing the requests in progress.</dd>
+        </dl>
+
+        <section class="related">
+          <h2>Related topics</h2>
+          <ul><li><a href="../admin/building-the-apps.html">Building the apps</a></li></ul>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The stories of the front page, how to open, filter and sort them.">
+  <title>Reading the front page · Dispatch user manual</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/manual.css">
+  <script src="../assets/toc.js" defer></script>
+  <script src="../assets/manual.js" defer></script>
+</head>
+<body data-root="../" data-topic="reading/front-page.html">
+  <a class="skip" href="#content">Skip to the topic</a>
+  <header class="masthead">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Dispatch</span><span class="brand-sub">User manual</span></a>
+  </header>
+  <div class="layout">
+    <nav class="topics" aria-label="Topics"></nav>
+    <main class="page" id="content">
+      <article>
+        <h1>Reading the front page</h1>
+        <p class="lead">The front page lists the stories on the Hacker News front page right now, in the same order, with what you need to choose one: its points, its number of comments, who posted it and when.</p>
+
+        <figure>
+          <img src="../images/front-page.png" alt="The front page with callouts on the filter and sort buttons, the first story, its comment count, its bookmark button and the Favourites section." width="2560" height="1640">
+          <figcaption><span class="fig">Figure 1.</span> The front page.</figcaption>
+          <ol class="legend">
+            <li><span class="co">1</span> Filter the stories</li>
+            <li><span class="co">2</span> Sort the stories</li>
+            <li><span class="co">3</span> A story: select it to open the article</li>
+            <li><span class="co">4</span> Its comments: select to open the discussion</li>
+            <li><span class="co">5</span> Save it to your favourites</li>
+            <li><span class="co">6</span> Your favourites</li>
+          </ol>
+        </figure>
+
+        <h2 id="a-story">What a story shows</h2>
+        <table>
+          <thead><tr><th>Item</th><th>Example</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Rank</td><td class="num">1</td><td>Its place on the Hacker News front page.</td></tr>
+            <tr><td>Title and site</td><td>Show HN: Ledgerline … github.com</td><td>The title, and the site the story links to. Posts without a link, such as Ask HN, have no site.</td></tr>
+            <tr><td>Points</td><td class="num">412 points</td><td>The votes the story received.</td></tr>
+            <tr><td>Comments</td><td class="num">38 comments</td><td>The size of the discussion. Select it to read the discussion.</td></tr>
+            <tr><td>Author</td><td>by mirela_c</td><td>Who posted it on Hacker News.</td></tr>
+            <tr><td>Date</td><td class="num">Fri 4 Dec, 08:12</td><td>When it was posted, in your time zone. The year is shown for older stories.</td></tr>
+          </tbody>
+        </table>
+        <p>The line under the title says how many stories are listed and when they were loaded, for example <em>Hacker News · 20 stories · updated 10:00</em>.</p>
+
+        <h2 id="open">Open a story</h2>
+        <ol class="steps">
+          <li>
+            <span class="cmd">Select the story <span class="co">3</span>.</span>
+            <span class="info">The article opens in your browser. A post without a link, such as Ask HN, opens on news.ycombinator.com.</span>
+          </li>
+        </ol>
+        <p>To read what people say about it instead, select the number of comments <span class="co">4</span>. See <a href="../reading/discussion.html">Reading a discussion</a>.</p>
+        <div class="note"><p><strong>Note</strong> Links always open outside Dispatch, in your browser. Only web addresses (http and https) are opened; anything else is shown as plain text.</p></div>
+
+        <h2 id="filter">Filter the stories</h2>
+        <ol class="steps">
+          <li><span class="cmd">Select the magnifying glass <span class="co">1</span>.</span></li>
+          <li>
+            <span class="cmd">Type part of a title, an author or a site.</span>
+            <span class="info">The list keeps only the stories that match, as you type. Upper and lower case do not matter.</span>
+          </li>
+          <li><span class="cmd">To see all the stories again, select the cross that replaced the magnifying glass.</span></li>
+        </ol>
+        <figure>
+          <img src="../images/front-page-filter.png" alt="The front page filtered with the words show hn: two stories remain, and the line under the title says 2 of 20 stories." width="2560" height="1640">
+          <figcaption><span class="fig">Figure 2.</span> The stories filtered by the words <em>show hn</em>.</figcaption>
+          <ol class="legend">
+            <li><span class="co">1</span> What to look for</li>
+            <li><span class="co">2</span> How many stories match</li>
+            <li><span class="co">3</span> Close the filter and show every story</li>
+          </ol>
+        </figure>
+        <p>The filter looks only at the stories already loaded. When nothing matches, Dispatch says <em>No matching stories</em>.</p>
+
+        <h2 id="sort">Sort the stories</h2>
+        <ol class="steps">
+          <li><span class="cmd">Select the sort button <span class="co">2</span>.</span></li>
+          <li>
+            <span class="cmd">Choose an order.</span>
+            <span class="info">Each story keeps its front-page rank on the left, so you can still see where it stood.</span>
+          </li>
+        </ol>
+        <figure class="narrow">
+          <img src="../images/front-page-sort.png" alt="The sort menu open, with Front page order, Most points, Most comments and Newest." width="2560" height="1640">
+          <figcaption><span class="fig">Figure 3.</span> The sort orders.</figcaption>
+        </figure>
+        <table>
+          <thead><tr><th>Order</th><th>Stories first</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ui">Front page order</span></td><td>As on Hacker News. This is the default.</td></tr>
+            <tr><td><span class="ui">Most points</span></td><td>The stories with the most votes.</td></tr>
+            <tr><td><span class="ui">Most comments</span></td><td>The biggest discussions.</td></tr>
+            <tr><td><span class="ui">Newest</span></td><td>The most recently posted stories.</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="more">See more stories</h2>
+        <p>The front page has more stories than fit on one page. Scroll to the end of the list and Dispatch loads the next ones. If it cannot, select <span class="ui">Load more stories</span>. When there are no more, the list ends with <em>End of the front page</em>.</p>
+        <p>To load the front page again: on a phone, pull the list down; in a browser, reload the page.</p>
+
+        <section class="related">
+          <h2>Related topics</h2>
+          <ul>
+            <li><a href="../reading/discussion.html">Reading a discussion</a></li>
+            <li><a href="../favourites/keeping-favourites.html">Keeping favourites</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
