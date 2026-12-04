@@ -18,7 +18,6 @@ class ServerConfig {
     required this.webRoot,
     required this.trustProxy,
     required this.newsApiOrigin,
-    required this.secureCookies,
     this.signInPerMinute = 20,
     this.registrationsPerHour = 20,
     this.androidPackage,
@@ -116,10 +115,6 @@ class ServerConfig {
       webRoot: read('DISPATCH_WEB_ROOT'),
       trustProxy: read('DISPATCH_TRUST_PROXY') == 'true',
       newsApiOrigin: newsApi.origin,
-      // Browsers accept Secure cookies from http://localhost, so the
-      // cookie is always Secure; only plain-HTTP non-local origins would
-      // need otherwise, and those are refused above.
-      secureCookies: true,
       signInPerMinute: limit('DISPATCH_SIGN_IN_PER_MINUTE', 20),
       registrationsPerHour: limit('DISPATCH_REGISTRATIONS_PER_HOUR', 20),
       androidPackage: read('DISPATCH_ANDROID_PACKAGE'),
@@ -138,7 +133,6 @@ class ServerConfig {
   final String? webRoot;
   final bool trustProxy;
   final String newsApiOrigin;
-  final bool secureCookies;
   final int signInPerMinute;
   final int registrationsPerHour;
   final String? androidPackage;

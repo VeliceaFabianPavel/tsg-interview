@@ -237,6 +237,9 @@ class ApiRoutes {
     );
   }
 
+  /// Always `Secure`: browsers accept Secure cookies from
+  /// `http://localhost`, and every other origin must be HTTPS (the config
+  /// refuses anything else).
   String _setCookie(IssuedSession issued) {
     final maxAge = issued.refreshExpiresAt.difference(_now()).inSeconds.clamp(0, 1 << 31);
     return '$refreshCookie=${issued.refreshToken}; Path=$_cookiePath; Max-Age=$maxAge; HttpOnly; Secure; SameSite=Strict';
