@@ -259,41 +259,46 @@ class _PasskeyListState extends ConsumerState<_PasskeyList> {
             child: Column(
               children: [
                 for (final (i, p) in widget.passkeys.indexed)
-                  Container(
-                    decoration: BoxDecoration(
-                      border: i == 0 ? null : Border(top: BorderSide(color: palette.line)),
-                    ),
-                    padding: const EdgeInsets.fromLTRB(14, 10, 4, 10),
-                    child: Row(
-                      children: [
-                        Icon(Icons.key_rounded, size: 20, color: palette.inkMuted),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                p.name,
-                                style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-                              ),
-                              Text(
-                                [
-                                  'Added ${Formatting.shortDate(p.createdAt.toLocal())}',
-                                  if (p.lastUsedAt != null)
-                                    'last used ${Formatting.shortDate(p.lastUsedAt!.toLocal())}',
-                                  p.syncable ? 'synced' : 'this device only',
-                                ].join(' · '),
-                                style: text.bodySmall,
-                              ),
-                            ],
+                  // One node per passkey, so a screen reader lists them
+                  // one by one instead of reading the section as a block.
+                  Semantics(
+                    container: true,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: i == 0 ? null : Border(top: BorderSide(color: palette.line)),
+                      ),
+                      padding: const EdgeInsets.fromLTRB(14, 10, 4, 10),
+                      child: Row(
+                        children: [
+                          Icon(Icons.key_rounded, size: 20, color: palette.inkMuted),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  p.name,
+                                  style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                                ),
+                                Text(
+                                  [
+                                    'Added ${Formatting.shortDate(p.createdAt.toLocal())}',
+                                    if (p.lastUsedAt != null)
+                                      'last used ${Formatting.shortDate(p.lastUsedAt!.toLocal())}',
+                                    p.syncable ? 'synced' : 'this device only',
+                                  ].join(' · '),
+                                  style: text.bodySmall,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        IconButton(
-                          tooltip: 'Remove passkey ${p.name}',
-                          icon: Icon(Icons.delete_outline_rounded, color: palette.inkMuted),
-                          onPressed: () => _delete(p),
-                        ),
-                      ],
+                          IconButton(
+                            tooltip: 'Remove passkey ${p.name}',
+                            icon: Icon(Icons.delete_outline_rounded, color: palette.inkMuted),
+                            onPressed: () => _delete(p),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
               ],
