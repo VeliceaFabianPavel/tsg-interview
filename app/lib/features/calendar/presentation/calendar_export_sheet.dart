@@ -142,7 +142,11 @@ class _CalendarExportSheetState extends ConsumerState<CalendarExportSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Semantics(header: true, container: true, child: Text('Add to calendar', style: text.headlineSmall)),
+            Semantics(
+              header: true,
+              container: true,
+              child: Text('Add to calendar', style: text.headlineSmall),
+            ),
             const SizedBox(height: 4),
             Text(
               plan == null

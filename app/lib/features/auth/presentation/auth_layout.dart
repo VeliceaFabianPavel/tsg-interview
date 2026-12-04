@@ -28,7 +28,11 @@ class AuthLayout extends StatelessWidget {
                 children: [
                   const Wordmark(),
                   const SizedBox(height: 36),
-                  Semantics(header: true, container: true, child: Text(heading, style: text.headlineMedium)),
+                  Semantics(
+                    header: true,
+                    container: true,
+                    child: Text(heading, style: text.headlineMedium),
+                  ),
                   const SizedBox(height: 8),
                   Text(lead, style: text.bodyMedium?.copyWith(color: palette.inkMuted)),
                   const SizedBox(height: 28),

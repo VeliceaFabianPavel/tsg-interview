@@ -32,7 +32,11 @@ class PageHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Expanded(
-                child: Semantics(header: true, container: true, child: Text(title, style: text.headlineMedium)),
+                child: Semantics(
+                  header: true,
+                  container: true,
+                  child: Text(title, style: text.headlineMedium),
+                ),
               ),
               ...actions,
             ],
