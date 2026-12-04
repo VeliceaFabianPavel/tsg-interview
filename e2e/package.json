@@ -3,7 +3,7 @@
   "private": true,
   "description": "End-to-end tests of the Dispatch web app and account server, with Playwright.",
   "scripts": {
-    "test": "playwright test",
+    "test": "playwright test --project=desktop --project=phone",
     "screenshots": "playwright test --project=docs",
     "report": "playwright show-report"
   },
