@@ -149,9 +149,9 @@ know:
 
 ### Calendar export, step by step
 
-1. **Choosing.** On the favourites page, the person selects *Add to
-   calendar* (all favourites), or *Add to calendar* on a story's page (one
-   story).
+1. **Choosing.** On the favourites page, the person selects *Add all to
+   calendar*, or *Add to calendar* under one story (*Add again* once it
+   is there). A single story can also be added from its discussion page.
 2. **Planning.** `CalendarExportService.plan` builds a `CalendarEntry` for
    each story. The publication instant is converted to the device's time zone
    (`LocalZone`, from the `timezone` database), and the date decides the day
